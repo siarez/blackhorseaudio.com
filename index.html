@@ -1,8 +1,14 @@
 ---
 layout: landing
-title: "Black Horse Audio — Clearer highs, controlled lows."
+payment_link: "https://buy.stripe.com/6oU28rdLA17Xav11bt0VO01"
+title: "Black Horse Audio - Clearer highs, controlled lows."
 description: "Band‑Selective Current Drive amplifier module with built‑in DSP for active crossover & EQ. Frequency‑shaped output impedance: low‑frequency damping, current control through the rest of the band. Join the launch list."
 ---
+
+{% capture buy_button %}
+<a class="btn" href="{{ page.payment_link | escape }}">Buy the module · US$250{% if page.payment_link contains '/test_' %} (test checkout){% endif %}</a>
+<small class="dispatch-time">Ships in 3–5 days.</small>
+{% endcapture %}
 
 <div class="wrap">
   <header>
@@ -35,9 +41,8 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
           <li>&gt;10 dB lower IMD products</li>
         </ul>
         <a href="current-feedback-study">See how it was measured →</a>
-        <br>
-        <a href="listen-for-yourself">Hear the difference →</a>
       </div>
+      <p>{{ buy_button }}</p>
     </div>
     <div class="media">
       <img
@@ -50,10 +55,38 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
     </div>
   </section>
 
+  <section aria-labelledby="listening-heading">
+    <h2 id="listening-heading">Hear the same driver two ways</h2>
+    <p>I recorded a driver (a FaitalPro 6FE100 in this example) playing the same two pure tones (200 Hz and 1 kHz) with each
+      kind of drive. Try headphones at a <strong>moderate to low</strong> volume. Listen for the extra buzzing sounds around the two pure notes.
+    That's distortion and it muddies the sound with actual music. 
+      Notice how the buzzing sounds are much quieter on the current drive sample.</p>
+    <div class="listening-sample">
+      <figure>
+        <figcaption id="sample-vd">Voltage drive</figcaption>
+        <audio controls preload="none" aria-labelledby="sample-vd"
+          src="{{ '/assets/two_tone/FaitalPro_6FE100/FaitalPro_6FE100-VD_200-1000-2026-03-26_15-55-21.wav' | relative_url }}"></audio>
+      </figure>
+      <figure>
+        <figcaption id="sample-cd">Current drive</figcaption>
+        <audio controls preload="none" aria-labelledby="sample-cd"
+          src="{{ '/assets/two_tone/FaitalPro_6FE100/FaitalPro_6FE100-CD_200-1000-2026-03-26_15-55-21.wav' | relative_url }}"></audio>
+      </figure>
+    </div>
+  </section>
+
+  <script>
+    const samplePlayers = document.querySelectorAll('.listening-sample audio');
+    samplePlayers.forEach(player => player.addEventListener('play', () => {
+      samplePlayers.forEach(other => { if (other !== player) other.pause(); });
+    }));
+  </script>
+
   <section class="sub-hero">
     <div class="">
+      <h2 id="tldr">TLDR</h2>
       <p class="">
-        <!--Almost all speakers are driven by voltage‑feedback amps—even though sound is created by <em>current</em> in the-->
+        <!--Almost all speakers are driven by voltage‑feedback amps - even though sound is created by <em>current</em> in the-->
         <!--voice coil. Controlling current specially in the midrange dramatically reduces driver distortion --->
         Most modern amplifiers already have extremely low measured distortion. But in a real speaker system,
         <strong>the driver is the distortion bottleneck.</strong>
@@ -62,14 +95,13 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
         <!--So adding another “zero” to THD is often an engineering exercise more than a system upgrade.-->
       </p>
       <p class="">
-        My amplifier module <strong>targets the driver</strong>: It uses Band‑Selective Current Drive
-        <strong>(BSCD)</strong>. It behaves like a conventional voltage amp at low frequencies (i.e. high damping
-        factor), then transitions to <strong>current control</strong> through the rest of the band to clean up driver
-        distortions.
-        <!--— where driver nonlinearities tend to show up as the kind of distortion that blurs detail.-->
+        This module keeps the bass under control the way a conventional amplifier does.
+        Higher up, it controls the current flowing through the speaker’s voice coil to clean up driver distortions. 
+        I call this <strong>Band‑Selective Current Drive</strong> - BSCD for short.
+        <!--- where driver nonlinearities tend to show up as the kind of distortion that blurs detail.-->
       </p>
       <p>
-        It also includes a <strong>built‑in DSP</strong> with a desktop app for easy active crossover and EQ design.
+        The module also has an <strong>on-board DSP</strong> with a desktop app for easy active crossover and EQ design.
       </p>
 
       <!--
@@ -142,33 +174,32 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
         <h3>Current control where it matters</h3>
         <p>
           Above the LF region, the module presents <strong>high output impedance</strong> so coil current is unaffected
-          by the driver’s back‑EMF nonlinearity—cleaning up harmonic and intermodulation distortions that cloud detail.
+          by the driver’s back‑EMF nonlinearity - cleaning up harmonic and intermodulation distortions that cloud detail.
         </p>
 
         <h3>Resonance stays controlled</h3>
         <p>
           Pure current drive removes electrical damping (<em>Q<sub>es</sub></em
           >), causing a resonant peak at Fs. BSCD keeps <strong>low output impedance at low frequencies</strong> so the
-          amp behaves like a voltage amp around Fs—your woofer remains well‑damped.
+          amp behaves like a voltage amp around Fs - your woofer remains well‑damped.
         </p>
-
         <h3>Set once with a simple switch</h3>
         <p>
           Use the <strong>Transition Frequency</strong> switch to place your driver’s Fs inside the low‑impedance
-          region. Choose once during setup—then forget it.
+          region. Choose once during setup - then forget it.
         </p>
       </div>
     </div>
   </section>
 
   <section class="feature">
-    <h2 class="feature-mobile-title">Built‑in DSP: Active XO &amp; EQ</h2>
+    <h2 class="feature-mobile-title">Built‑in DSP: Active Crossover &amp; EQ</h2>
     <div>
-      <h2>Built‑in DSP: Active XO &amp; EQ</h2>
+      <h2>Built‑in DSP: Active Crossover &amp; EQ</h2>
       <div>
         <h3>Active crossovers</h3>
         <p>
-          Design flexible active crossovers in the desktop app—no passive network between amp and driver. Save and
+          Design flexible active crossovers in the desktop app i.e. no passive network between amp and driver. Save and
           recall presets for different builds.
         </p>
 
@@ -177,7 +208,7 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
 
         <h3>Simple programming</h3>
         <p>
-          Once you dial your XO &amp; EQ, send the configs to the amp through USB-C connection. Configs can be save to
+          Once you dial your crossover &amp; EQ, send the configs to the amp through USB-C connection. Configs can be saved to
           and loaded from the amp itself or a human readable text file.
         </p>
       </div>
@@ -222,17 +253,18 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
       <div class="tile">
         <h3>What you’ll get</h3>
         <ul class="list-tight">
-          <li>Hybrid current‑control Class‑D amplifier module</li>
+          <li>Hybrid current‑control amplifier module</li>
+          <li>Cables for input, output, and power</li>
           <li>Desktop app for configuring DSP active crossover &amp; EQ</li>
-          <li>Guides, presets, and build examples</li>
         </ul>
+        {{ buy_button }}
       </div>
       <div class="tile">
         <h3>Who it’s for</h3>
         <ul class="list-tight">
           <li>Boutique speaker manufacturers</li>
           <li>DIY speaker builders &amp; modders</li>
-          <li>Makers who value clarity over color</li>
+          <li>Makers who value sound clarity</li>
         </ul>
       </div>
       <div class="tile">
@@ -243,8 +275,10 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
           <li>0.005% THD+N @ 1W</li>
           <li>15V - 36V supply</li>
           <li>2 flexible balanced analog inputs</li>
+          <!--
           <li>I2S input and output</li>
           <li>Exposes I2C, SPI, ADC, GIPOs</li>
+          -->
           <li>6” L x 2.5” W x 1.75” H</li>
         </ul>
       </div>
@@ -287,7 +321,7 @@ description: "Band‑Selective Current Drive amplifier module with built‑in DS
       <div>
         <p>
           An electrodynamic driver’s back‑EMF can be modeled as including a distorting voltage source that is produced
-          by modulation of its inductance as a function of current i.e. Le(i) and Le(x). Both distortions tent to be
+          by modulation of its inductance as a function of current i.e. Le(i) and Le(x). Both distortions tend to be
           dominant at low displacement regimes (e.g. mid and high frequencies) - even at low volumes. <br />By keeping
           <strong>output impedance low at low frequencies</strong>, the amplifier preserves Qes‑linked damping around
           resonance. Above that region it presents <strong>high output impedance</strong> (i.e. transitions into current

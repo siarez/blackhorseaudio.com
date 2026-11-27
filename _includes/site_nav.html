@@ -1,8 +1,15 @@
-<nav class="site-nav" aria-label="Primary">
+{% capture primary_links %}
   <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
   <a href="{{ '/current-feedback-study/' | relative_url }}"{% if page.url == '/current-feedback-study/' %} aria-current="page"{% endif %}>Technical Report</a>
   <a href="{{ '/sound-designer/' | relative_url }}"{% if page.url == '/sound-designer/' %} aria-current="page"{% endif %}>App</a>
   <a href="{{ '/driver-comparison/' | relative_url }}"{% if page.url == '/driver-comparison/' %} aria-current="page"{% endif %}>Driver Measurements</a>
   <a href="{{ '/listen-for-yourself/' | relative_url }}"{% if page.url == '/listen-for-yourself/' %} aria-current="page"{% endif %}>Listening Tests</a>
   <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+{% endcapture %}
+<nav class="site-nav" aria-label="Primary">
+  <div class="site-nav-inline">{{ primary_links }}</div>
+  <details class="site-menu">
+    <summary>Menu</summary>
+    <div class="site-menu-links">{{ primary_links }}</div>
+  </details>
 </nav>
