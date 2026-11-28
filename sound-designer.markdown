@@ -248,6 +248,11 @@ It also shows:
 - a plot of Channel B
 - the electrical sum
 
+<figure>
+  <a href="{{ '/assets/images/sound-designer-crossover.png' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/sound-designer-crossover.png' | relative_url }}" width="3128" height="1956" loading="lazy" alt="Sound Designer’s Crossover tab with the electrical response curves above the Channel A and Channel B filter settings." /></a>
+  <figcaption>In this 3 kHz example, blue shows the Channel A low-pass response, orange shows the Channel B high-pass response, and white shows their electrical sum.</figcaption>
+</figure>
+
 ### Per-Channel Output Controls
 
 For each channel, you can adjust:
