@@ -85,6 +85,11 @@ If only one amp is connected:
 
 The `General` tab is for device-level actions.
 
+<figure>
+  <a href="{{ '/assets/images/sound-designer-general.png' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/sound-designer-general.png' | relative_url }}" width="2424" height="1680" loading="lazy" alt="General tab with Puriscan_right selected in the Load From Device menu and listed in the Connected Amps table." /></a>
+  <figcaption>The Responsive status confirms that Sound Designer can communicate with the selected amp over USB.</figcaption>
+</figure>
+
 ### Load From Device
 
 Use `Load From Device` to read settings from the selected amp and populate the app UI.
@@ -136,6 +141,11 @@ Use this when:
 ## Input Mixer Tab
 
 The `Input Mixer` tab controls how the two input channels are mixed into the two output paths.
+
+<figure>
+  <a href="{{ '/assets/images/sound-designer-input-mixer.png' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/sound-designer-input-mixer.png' | relative_url }}" width="2424" height="1680" loading="lazy" alt="Input Mixer with both In1 gains set to 1.0 and both In2 gains set to 0.0." /></a>
+  <figcaption>For a 2-way cabinet, Input 1 feeds both outputs at unity gain (0 dB). Input 2 is muted.</figcaption>
+</figure>
 
 ### What It Does
 
@@ -214,6 +224,11 @@ Available filter types depend on the app's filter library and may include things
 ### Plot
 
 The plot shows the overall EQ response across frequency.
+
+<figure>
+  <a href="{{ '/assets/images/sound-designer-eq.png' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/sound-designer-eq.png' | relative_url }}" width="2424" height="1680" loading="lazy" alt="EQ tab showing color-coded filter settings below the graph of the individual filters and their combined response." /></a>
+  <figcaption>The 5 dB cut at 136 Hz in row 2 produces the purple dip. The white curve shows the combined response of all active filters.</figcaption>
+</figure>
 
 This helps you verify:
 

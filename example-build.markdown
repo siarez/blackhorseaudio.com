@@ -79,7 +79,7 @@ I used a panel-mounted XLR jack for the audio input. I brought USB-C out to the 
 If your source has single-ended RCA outputs, plug a short RCA-to-XLR adapter into the source, then run an XLR cable to the cabinet. A passive adapter lets the differential input receive the single-ended signal. The source still provides an unbalanced output. [Example RCA-to-XLR adapter](https://www.amazon.ca/dp/B092RZRZYL)
 
 <figure>
-  <a class="panel-connections" href="{{ '/assets/images/tower-panel-connections.jpg' | relative_url }}"><img src="{{ '/assets/images/tower-panel-connections.jpg' | relative_url }}" width="870" height="1200" loading="lazy" alt="Rear panel with a round USB-C socket on the left and an XLR cable plugged into the square jack on the right." /></a>
+  <a class="panel-connections" href="{{ '/assets/images/tower-panel-connections.jpg' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/tower-panel-connections.jpg' | relative_url }}" width="870" height="1200" loading="lazy" alt="Rear panel with a round USB-C socket on the left and an XLR cable plugged into the square jack on the right." /></a>
   <figcaption>Left, the USB-C extension for Sound Designer. Right, the XLR jack with the audio cable plugged in.</figcaption>
 </figure>
 
@@ -90,16 +90,21 @@ If your source has single-ended RCA outputs, plug a short RCA-to-XLR adapter int
 Before cutting the back panel, decide where the audio and USB cables will plug in. Fit the module and supply where their cables can reach the panel and drivers.
 
 <figure>
-  <a class="cabinet-detail" href="{{ '/assets/images/tower-cabinet-interior.jpg' | relative_url }}"><img src="{{ '/assets/images/tower-cabinet-interior.jpg' | relative_url }}" loading="lazy" alt="Open tower with the metal power supply beside the port tube and the amplifier mounted below the brace, above the woofer." /></a>
+  <a class="cabinet-detail" href="{{ '/assets/images/tower-cabinet-interior.jpg' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/tower-cabinet-interior.jpg' | relative_url }}" loading="lazy" alt="Open tower with the metal power supply beside the port tube and the amplifier mounted below the brace, above the woofer." /></a>
   <figcaption>The Mean Well supply sits beside the port tube. The amp is mounted below the brace, just above the woofer. Open the photo for the full cabinet view.</figcaption>
 </figure>
 
 ### Wire the cabinet
 
+<figure>
+  <a href="{{ '/assets/images/cable-harness.jpg' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/cable-harness.jpg' | relative_url }}" width="1800" height="1031" loading="lazy" alt="Five cable assemblies laid out side by side, each with a white board connector." /></a>
+  <figcaption>Each module comes with five cables. The two yellow/blue cables on the left connect the outputs to the drivers. The red/black cable connects the DC power supply to the module. The two black shielded cables on the right carry the analog audio inputs.</figcaption>
+</figure>
+
 The board has two differential audio inputs. I wired the cabinet XLR jack to one input and left the other unused. Connect the USB-C extension to the module. In the wiring example, channel A feeds the woofer and channel B feeds the tweeter. Keep the protection capacitor in series with the tweeter during crossover development.
 
 <figure>
-  <a href="{{ '/assets/images/example-build-wiring.svg' | relative_url }}"><img src="{{ '/assets/images/example-build-wiring.svg' | relative_url }}" width="720" height="390" alt="One cabinet with XLR, USB and DC inputs. Output A drives the woofer. Output B drives the tweeter through a series protection capacitor." /></a>
+  <a href="{{ '/assets/images/example-build-wiring.svg' | relative_url }}"><img class="zoomable" src="{{ '/assets/images/example-build-wiring.svg' | relative_url }}" width="720" height="390" alt="One cabinet with XLR, USB and DC inputs. Output A drives the woofer. Output B drives the tweeter through a series protection capacitor." /></a>
   <figcaption>Connections for one cabinet. Each driver has its own output pair. The cabinet XLR carries audio and the USB jack is for setup.</figcaption>
 </figure>
 

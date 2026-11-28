@@ -19,23 +19,27 @@
     <text x="22" y="110" font-weight="bold">Cabinet XLR</text>
     <text x="22" y="136">Differential audio</text>
     <text x="22" y="215" font-weight="bold">USB setup jack</text>
-    <path d="M172 130H220 M172 212H220" fill="none" stroke="#35637d" stroke-width="3"/>
+    <path d="M172 130H220" stroke="#202020" stroke-width="5"/>
+    <path d="M172 212H220" stroke="#35637d" stroke-width="3"/>
   </g>
   <g id="dc-supply">
     <text x="22" y="274" font-weight="bold">DC supply</text>
     <text x="132" y="288">+</text>
     <text x="132" y="318">−</text>
-    <path d="M152 282H220 M152 312H220" fill="none" stroke="#46545e" stroke-width="3"/>
+    <path d="M152 282H220" stroke="#c62828" stroke-width="4"/>
+    <path d="M152 312H220" stroke="#202020" stroke-width="4"/>
   </g>
   <g id="woofer">
     <rect x="602" y="103" width="104" height="72" rx="7" fill="#fff" stroke="#54616b"/>
     <text x="654" y="145" text-anchor="middle">Woofer</text>
-    <path d="M480 123H602 M480 153H602" fill="none" stroke="#35637d" stroke-width="3"/>
+    <path d="M480 123H602" stroke="#ce9700" stroke-width="4"/>
+    <path d="M480 153H602" stroke="#2869ac" stroke-width="4"/>
   </g>
   <g id="tweeter">
     <rect x="602" y="253" width="104" height="72" rx="7" fill="#fff" stroke="#54616b"/>
     <text x="654" y="295" text-anchor="middle">Tweeter</text>
-    <path d="M480 273H531 M541 273H602 M480 303H602" fill="none" stroke="#35637d" stroke-width="3"/>
+    <path d="M480 273H531 M541 273H602" stroke="#ce9700" stroke-width="4"/>
+    <path d="M480 303H602" stroke="#2869ac" stroke-width="4"/>
     <g id="series-capacitor">
       <text x="540" y="214" text-anchor="middle">Protection</text>
       <text x="540" y="236" text-anchor="middle">capacitor</text>
