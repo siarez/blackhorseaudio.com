@@ -27,37 +27,46 @@ I used Purifi PTT4.0X08-NFC woofers and Scan-Speak R3004/602000 tweeters in the 
 
 ### Power supply
 
-I used a 36 V Mean Well NSP-320-36 supply in the towers. When choosing a supply for another build, start with the driver loads and the output you need from each channel.
+Use one 36 V supply per cabinet, two for a stereo pair.
 
-Music often has a high crest factor. A drum hit can demand several times the average power of the passage around it. Size the supply’s **continuous output** for the sustained DC demand of both channels together, including amplifier losses. Then check that its **peak output** covers the loudest bursts for long enough and as often as they occur. A sustained bass tone or a bench test at full output needs a different continuous rating than occasional music peaks.
+- **For casual listening, you can choose the Mean Well LOP-300-36.** This compact supply delivers 180 W without a fan and handles 450 W bursts for up to three seconds. Give the open board room for airflow.
+- **If you regularly play music near maximum volume for long stretches, you can step up to the NSP-320-36 or LOP-400-36.** Choose the NSP for an enclosed supply or the LOP for an open-frame board.
+
+Music draws much less power on average than it does on a beat. In the 4 Ω example below, a loud passage draws 31 W per cabinet on average. A more compressed passage with the same woofer peak draws 116 W. Both fit within the LOP-300-36’s fanless rating.
 
 <details markdown="block" id="worked-example-for-one-cabinet-at-36-v">
 <summary>Sizing a 36 V supply for 4 Ω drivers</summary>
 <div markdown="1">
 
-Suppose a loud passage produces a **32 V peak across a 4 Ω woofer**. Its instantaneous peak power is 32² / 4 = **256 W**. We’ll use 12 dB as a representative music crest factor for the woofer signal. That puts its peak power about 16 times above its average, so the woofer takes about **16.2 W on average** during that passage. The 32 V swing and the crest factor are assumptions for this example. [Texas Instruments on music crest factor](https://www.ti.com/lit/an/sloa053/sloa053.pdf)
+A 32 V peak across a 4 Ω woofer delivers 256 W at that instant. With a 12 dB crest factor, the woofer averages 16.2 W. [Texas Instruments on music crest factor](https://www.ti.com/lit/an/sloa053/sloa053.pdf)
 
-How much does the tweeter add? Approximate the music spectrum as pink noise, with equal average power per octave. For an easy count, use a 62.5 Hz to 16 kHz passband and an ideal crossover at 2 kHz. That gives the woofer five octaves and the tweeter three. With a 4 Ω resistive load on each channel, equal passband gain and no EQ, the tweeter takes **3/5 of the woofer’s average power**, or about **9.7 W**. Real driver impedances, tweeter level trim and bass boost will change that split.
+Let's model the music as pink noise from 62.5 Hz to 16 kHz. An ideal 2 kHz crossover sends five octaves to the woofer and three to the tweeter. With equal gain, two 4 Ω resistive loads and no EQ, the tweeter draws three-fifths of the woofer’s average power. The supply figures include 90% amplifier efficiency and 2 W of idle draw.
 
-The table keeps the same woofer peak and spectrum but changes the crest factor. To estimate current at the supply, assume 90% conversion efficiency plus 2 W of idle draw. Average supply current is **[(woofer watts + tweeter watts) / 0.90 + 2 W] / 36 V**. These are illustrative values for one cabinet.
-
-| Woofer crest factor | Woofer average | Tweeter average | Average draw at 36 V |
+| Crest factor | Woofer average | Tweeter average | Average supply draw |
 | --- | ---: | ---: | ---: |
-| 12 dB | 16.2 W | 9.7 W | 0.85 A |
-| 6 dB (more compressed) | 64.3 W | 38.6 W | 3.23 A |
+| 12 dB | 16.2 W | 9.7 W | 31 W (0.85 A) |
+| 6 dB | 64.3 W | 38.6 W | 116 W (3.23 A) |
 
-**Check bursts separately.** If the tweeter band also has a 12 dB crest factor in the first example, its 9.7 W average corresponds to roughly 154 W peak. If that peak coincides with the woofer’s 256 W peak, the two channels briefly deliver about 410 W together. 
-That is roughly **12.7 A at 36 V** under the same efficiency assumption. This assumes you are blasting at full power!
-For supply selection, check how long the high demand lasts and how often it repeats against the manufacturer’s peak-load curve.
+With a 12 dB crest factor on each channel, simultaneous woofer and tweeter peaks deliver 256 W + 154 W to the drivers. 
+  That corresponds to **457 W at the supply**.
 
 </div>
 </details>
 
-Here are three Mean Well examples. The figures are DC power available to the amplifier. The power delivered to the drivers also depends on the supply voltage, driver impedance and amplifier limits.
+<details markdown="block">
+<summary>Compare Mean Well supply ratings</summary>
+<div markdown="1">
 
-- **NSP-320-36** (used in the towers) delivers 36 V at 8.9 A continuously, about 320 W. Mean Well lists up to 640 W for up to five seconds. The permitted duty cycle depends on peak load and AC input voltage, so check the peak-power curve for your mains supply. [NSP-320 datasheet, Peak Power section](https://medical.meanwell.com/Upload/PDF/NSP-320/NSP-320-spec.pdf)
-- **LRS-350-36** delivers 36 V at 9.7 A continuously, about 349 W. Its peak allowance is 150% for up to one second at 115 or 230 V AC. It offers more continuous current than the tower supply but a shorter burst window. [LRS-350 datasheet, note 7](https://display.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF)
-- **LRS-350-24** delivers 24 V at 14.6 A continuously, about 350 W, with the same one-second peak allowance. It illustrates why voltage matters even at the same wattage. A 24 V rail gives the amp less voltage swing into a given driver than a 36 V rail. [LRS-350 datasheet](https://display.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF)
+| Model | Continuous DC output | Short bursts |
+| --- | --- | --- |
+| [LOP-300-36](https://www.meanwell.com/Upload/PDF/LOP-300/LOP-300-spec.pdf) | 36 V, 180 W fanless or 300 W with forced airflow | 450 W for 3 s |
+| [NSP-320-36](https://medical.meanwell.com/Upload/PDF/NSP-320/NSP-320-spec.pdf) | 36 V, 320 W | 480 W at 100 V AC or 640 W at 200 V AC, each for up to 5 s at 5% duty |
+| [LOP-400-36](https://www.meanwell.com/Upload/PDF/LOP-400/LOP-400-spec.pdf) | 36 V, 256 W fanless or 403 W with 23 CFM airflow | 601 W for 3 s |
+| [LRS-350-36](https://display.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF) | 36 V, 349 W | 150% for 1 s at 115 or 230 V AC |
+| [LRS-350-24](https://display.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF) | 24 V, 350 W | 150% for 1 s at 115 or 230 V AC |
+
+</div>
+</details>
 
 ### Tweeter protection capacitor
 
