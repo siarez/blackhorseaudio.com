@@ -63,13 +63,21 @@ header{display:flex; align-items:center; justify-content:space-between; gap:16px
 .site-nav{display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
 .site-nav-inline{display:contents;}
 .site-menu{display:none;}
-.site-nav a{
+.site-nav a, .research-menu summary{
   font-family: concourse-t4, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
   font-size:16px;
   letter-spacing:.03em;
   text-decoration:none;
   color:var(--muted);
 }
+.research-menu{position:relative; border:0; overflow:visible;}
+.research-menu summary{padding:0; font-weight:inherit;}
+.site-menu-links{
+  position:absolute; top:calc(100% + 6px); right:0; z-index:5;
+  display:grid; min-width:12rem; padding:4px;
+  background:var(--panel); border:1px solid var(--hairline); border-radius:12px; box-shadow:var(--shadow);
+}
+.site-menu-links a{display:block; padding:10px 12px;}
 .site-nav a:hover{color:rgb(164, 70, 18);}
 .site-nav a[aria-current="page"]{
   color:rgb(164, 70, 18);
@@ -88,14 +96,12 @@ header{display:flex; align-items:center; justify-content:space-between; gap:16px
   .site-nav-inline{display:none;}
   .site-menu{display:block; position:relative; overflow:visible; background:var(--panel);}
   .site-menu summary{padding:10px 12px; font-size:16px;}
-  .site-menu-links{
-    position:absolute; top:calc(100% + 6px); right:0; z-index:5;
-    display:grid; min-width:12rem; padding:4px;
-    background:var(--panel); border:1px solid var(--hairline); border-radius:12px; box-shadow:var(--shadow);
-  }
-  .site-menu-links a{display:block; padding:10px 12px;}
+  .research-group{border-block:1px solid var(--hairline); padding:6px 0;}
+  .research-group span{display:block; padding:0 12px; font-weight:700;}
+  .research-group a{padding-left:24px;}
 }
 
+.hero-research-links{display:flex; flex-wrap:wrap; gap:4px 16px;}
 .hero{display:grid; grid-template-columns: 1.0fr 1.4fr; gap:28px; align-items:center; margin-top:24px;}
 .hero ul{
   list-style:none;
@@ -603,6 +609,18 @@ img.zoomable{cursor:zoom-in;}
 }
 
 /* Sound Designer page */
+.app-demo{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  border:0;
+}
+.sound-designer-guide .content > h2{
+  margin-top:clamp(32px, 5vw, 48px);
+  border-top:1px solid var(--hairline);
+  padding-top:clamp(16px, 2vw, 24px);
+}
 .app-download-panel{
   margin:8px 0 28px;
 }

@@ -1,15 +1,47 @@
-{% capture primary_links %}
+{% capture about_link %}
   <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+{% endcapture %}
+{% capture research_links %}
   <a href="{{ '/current-feedback-study/' | relative_url }}"{% if page.url == '/current-feedback-study/' %} aria-current="page"{% endif %}>Technical Report</a>
-  <a href="{{ '/sound-designer/' | relative_url }}"{% if page.url == '/sound-designer/' %} aria-current="page"{% endif %}>App</a>
   <a href="{{ '/driver-comparison/' | relative_url }}"{% if page.url == '/driver-comparison/' %} aria-current="page"{% endif %}>Driver Measurements</a>
   <a href="{{ '/listen-for-yourself/' | relative_url }}"{% if page.url == '/listen-for-yourself/' %} aria-current="page"{% endif %}>Listening Tests</a>
+{% endcapture %}
+{% capture app_and_blog %}
+  <a href="{{ '/sound-designer/' | relative_url }}"{% if page.url == '/sound-designer/' %} aria-current="page"{% endif %}>App</a>
   <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' %} aria-current="page"{% endif %}>Blog</a>
 {% endcapture %}
 <nav class="site-nav" aria-label="Primary">
-  <div class="site-nav-inline">{{ primary_links }}</div>
+  <div class="site-nav-inline">
+    {{ about_link }}
+    <details class="research-menu">
+      <summary>Research</summary>
+      <div class="site-menu-links">{{ research_links }}</div>
+    </details>
+    {{ app_and_blog }}
+  </div>
   <details class="site-menu">
     <summary>Menu</summary>
-    <div class="site-menu-links">{{ primary_links }}</div>
+    <div class="site-menu-links">
+      {{ about_link }}
+      <div class="research-group" role="group" aria-labelledby="mobile-research-label">
+        <span id="mobile-research-label">Research</span>
+        {{ research_links }}
+      </div>
+      {{ app_and_blog }}
+    </div>
   </details>
 </nav>
+<script>
+  document.addEventListener('click', event => {
+    document.querySelectorAll('.site-nav details[open]').forEach(menu => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+  });
+  document.addEventListener('keydown', event => {
+    const menu = event.target.closest('.site-nav details[open]');
+    if (event.key === 'Escape' && menu) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+</script>

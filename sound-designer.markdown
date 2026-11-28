@@ -2,6 +2,7 @@
 layout: page
 title: "Black Horse Sound Designer"
 permalink: /sound-designer/
+body_class: sound-designer-guide
 description: "User manual and downloads page for Black Horse Sound Designer, the desktop app used to configure compatible Black Horse amplifier modules."
 hero_image: /assets/images/App.png
 hero_alt: "Black Horse Sound Designer application screenshot"
@@ -180,6 +181,10 @@ Click `Send Input Mixer to Device` to send the current mixer settings to the sel
 ## EQ Tab
 
 The `EQ` tab lets you build a cascade of parametric filter sections.
+
+<iframe class="app-demo" src="https://www.youtube-nocookie.com/embed/Z3KKqY7rmqo" title="Software Update 1: EQ Demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+
+[Watch the EQ demo on YouTube](https://youtu.be/Z3KKqY7rmqo)
 
 ### What It Does
 
